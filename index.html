@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Christmas Letter</title>
+<meta name="claude:search" content="An animated Christmas letter. Tap a tree, meet an illustrated character, read a greeting and open a flower bouquet scene. Works on phones and desktops.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- ========== PHASE 1 + 2: tree ========== -->
+<section class="phase" id="intro">
+  <div class="tree-wrap">
+    <button id="tree-button" type="button" aria-label="Tap the tree to open your letter">
+      <svg viewBox="0 0 200 240" aria-hidden="true">
+        <path id="tree-outline" pathLength="1" d="M100 10 L145 80 H125 L165 140 H140 L180 200 H115 V230 H85 V200 H20 L60 140 H35 L75 80 H55 Z"/>
+      </svg>
+    </button>
+    <svg id="hint" viewBox="0 0 200 240" aria-hidden="true">
+      <path id="arc" d="M -5 110 A 78 78 0 0 1 105 0" fill="none"/>
+      <text text-anchor="middle"><textPath href="#arc" startOffset="50%">CLick Here!</textPath></text>
+      <path class="arrow" d="M14 48 Q14 92 49 101 M40 92 L51 102 L38 108"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ========== PHASE 3 + 4: character ========== -->
+<section class="phase" id="scene" hidden>
+  <h1 class="greeting" id="greeting" aria-live="polite"></h1>
+  <div class="stage"><div class="clip" id="character" role="img" aria-label="Animated character waving and smiling"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto" loop></video></div></div>
+  <div class="actions">
+    <button class="pill" id="greet-button" type="button">Hello!</button>
+    <button class="pill" id="flower-button" type="button" aria-label="Open the bouquet" hidden>💐</button>
+  </div>
+</section>
+
+<!-- ========== PHASE 5 + 6: bouquet ========== -->
+<section class="phase" id="finale" hidden>
+  <div class="clip" id="bouquet" role="img" aria-label="A bouquet with falling petals"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto" loop></video></div>
+  <button class="pill" id="back-button" type="button">Restart</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
